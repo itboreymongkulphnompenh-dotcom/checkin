@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in-Out</title>
+<meta name="apple-mobile-web-app-title" content="Check-in-Out">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a3973">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+         font-family: 'Kantumruy Pro', system-ui, sans-serif; background: linear-gradient(160deg, #10275a, #1a3973 55%, #2d56a8); }
+  .card { background: #fff; border-radius: 24px; padding: 28px 22px; max-width: 380px; width: 100%; text-align: center; }
+  img { width: 110px; } h1 { margin: 10px 0 4px; font-size: 24px; color: #1a3973; }
+  ol { text-align: left; font-size: 15px; line-height: 1.7; color: #1f2937; padding-left: 22px; }
+  .btn { display: block; margin-top: 16px; padding: 15px; border-radius: 14px; background: #1a3973; color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; }
+  .mut { color: #6b7280; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="icon-180.png" alt="Borey Mongkul">
+  <h1>Check-in-Out</h1>
+  <p class="mut">បុរីមង្គលភ្នំពេញ</p>
+  <div id="howto">
+    <ol>
+      <li>ចុចប៊ូតុង <b>Share</b> (ប្រអប់មានព្រួញឡើងលើ) នៅខាងក្រោម Safari</li>
+      <li>ជ្រើស <b>Add to Home Screen</b> → <b>Add</b></li>
+      <li>បើក app ពីរូប logo លើអេក្រង់ទូរស័ព្ទ ចាប់ពីពេលនេះទៅ</li>
+    </ol>
+  </div>
+  <a class="btn" id="open" href="#">បើក app</a>
+  <p class="mut" id="note"></p>
+</div>
+<script>
+  // ===== តំណ Apps Script /exec របស់អ្នក (ប្តូរបើ URL ផ្លាស់ប្តូរ) =====
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbzDHpPNbqsokbeZaqDqYhEXlZyEf1fQKScD8p7_3pKGkPrAUm2ox6xwMZpCY7vo7qI84A/exec';
+
+  var p = new URLSearchParams(location.search), u = p.get('u') || '', k = p.get('k') || '';
+  try {
+    if (u) { localStorage.setItem('u', u); localStorage.setItem('k', k); }
+    else { u = localStorage.getItem('u') || ''; k = localStorage.getItem('k') || ''; }
+  } catch (e) {}
+  var target = APP_URL + (u ? '?u=' + encodeURIComponent(u) + (k ? '&k=' + encodeURIComponent(k) : '') : '');
+  document.getElementById('open').href = target;
+
+  var fromHome = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (fromHome || !u) {
+    // បើកពីរូប logo លើអេក្រង់ (ឬមិនទាន់មានគណនី) → ទៅ app ភ្លាម
+    document.getElementById('howto').style.display = 'none';
+    document.getElementById('note').textContent = 'កំពុងបើក...';
+    location.replace(target);
+  }
+</script>
+</body>
+</html>
